@@ -56,6 +56,8 @@ z informacją, czego brakuje.
 - **Drukuj** drukuje podgląd HTML (2 metryczki na A4).
 - Data zawodów jest uzupełniana miejscowością Gliwice
   (np. „Gliwice, 2026.11.27”).
+- Imię i nazwisko na metryczce są drukowane wielkimi literami — w formularzu
+  można je wpisać dowolną wielkością liter.
 - Wyniki, stanowisko, zmiana i podpisy pozostają puste do uzupełnienia
   na zawodach.
 
