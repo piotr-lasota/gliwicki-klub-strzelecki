@@ -28,6 +28,10 @@ const FIELDS = [
 
 const REQUIRED_FIELDS = ['Nazwisko', 'comb_2', 'KLUB', 'urodzenia', 'Tekst3'];
 
+// Dane osobowe na wydruku piszemy wielkimi literami, niezależnie od tego,
+// jak zostały wpisane w formularzu.
+const UPPERCASE_FIELDS = ['Nazwisko', 'comb_2'];
+
 const PLACE = 'Gliwice';
 const MIN_YEAR = 1900;
 const CLUBS_URL = 'data/kluby.json';
@@ -116,6 +120,11 @@ function normalizeText(value) {
     .trim();
 }
 
+function displayValue(key) {
+  const value = String(state.shared[key] ?? '');
+  return UPPERCASE_FIELDS.includes(key) ? value.toUpperCase() : value;
+}
+
 function clubAddress(club) {
   const street = String(club.Street ?? '').trim();
   const house = String(club.HouseNumber ?? '').trim();
@@ -193,7 +202,13 @@ function forms() {
     .filter(([id]) => state.selected.includes(id))
     .map(([, label]) => {
       const [name, code] = categoryParts(label);
-      return { ...state.shared, Tekst1: code ? `${name}\n${code}` : name, Tekst3: competitionDate() };
+      return {
+        ...state.shared,
+        Nazwisko: displayValue('Nazwisko'),
+        comb_2: displayValue('comb_2'),
+        Tekst1: code ? `${name}\n${code}` : name,
+        Tekst3: competitionDate()
+      };
     });
 }
 
@@ -203,7 +218,7 @@ function yearValid() {
 }
 
 function comb(key, cols) {
-  const chars = (state.shared[key] || '').trim().slice(0, cols).split('');
+  const chars = displayValue(key).trim().slice(0, cols).split('');
   let cells = '';
   for (let i = 0; i < cols; i++) cells += `<span class="cc">${esc(chars[i] || '')}</span>`;
   return `<div class="cell val comb">${cells}</div>`;

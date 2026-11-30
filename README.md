@@ -56,13 +56,10 @@ z informacją, czego brakuje.
 - **Drukuj** drukuje podgląd HTML (2 metryczki na A4).
 - Data zawodów jest uzupełniana miejscowością Gliwice
   (np. „Gliwice, 2026.11.27”).
+- Imię i nazwisko na metryczce są drukowane wielkimi literami — w formularzu
+  można je wpisać dowolną wielkością liter.
 - Wyniki, stanowisko, zmiana i podpisy pozostają puste do uzupełnienia
   na zawodach.
-
-Lista klubów pochodzi z eksportu SOZ PZSS i przy wczytywaniu jest
-oczyszczana z wiodących i końcowych spacji w polach tekstowych. Po każdym
-ponownym imporcie danych uruchom `python3 scripts/clean-kluby.py`, aby
-usunąć te artefakty również z pliku `kluby.json`.
 
 Dane nie są nigdzie zapisywane — po zamknięciu strony trzeba je wpisać
 ponownie. Wypełnienie metryczki nie jest zgłoszeniem na zawody.
