@@ -66,22 +66,32 @@ ponownie. Wypełnienie metryczki nie jest zgłoszeniem na zawody.
 
 ## Wdrożenie
 
-Push na `main` uruchamia GitHub Actions i wdraża zawartość katalogu
-`public/` do Azure Static Web Apps. Konfiguracja hostingu znajduje się
-w `public/staticwebapp.config.json` (katalog `app_location` z workflow —
-Azure szuka pliku konfiguracji właśnie tam).
+Publikacja odbywa się z brancha `main`: push na `main` uruchamia GitHub
+Actions i wdraża zawartość katalogu `public/` do Azure Static Web Apps.
+Konfiguracja hostingu znajduje się w `public/staticwebapp.config.json`
+(katalog `app_location` z workflow — Azure szuka pliku konfiguracji
+właśnie tam).
 
 ## Pull requesty
 
-Pull request z brancha w tym repozytorium uruchamia GitHub Actions
-i tworzy podgląd strony dla tego PR-a. Po zamknięciu PR-a workflow usuwa
-środowisko podglądowe.
+Zmiany zbieramy na branchu `staging`, a `main` służy wyłącznie do
+publikacji. Oba branche są chronione — zmiany wchodzą tylko przez pull
+requesty, a `main` może scalać wyłącznie maintainer. Force push do `main`
+również może wykonać tylko maintainer.
 
-Pull request z forka **nie utworzy strony podglądowej** — forki nie mają
-dostępu do sekretów repozytorium, więc wdrożenie się nie wykona. Aby
-zobaczyć zmiany z forka na żywo, maintainer musi przenieść je na branch
-w tym repozytorium. Dzięki temu podglądy nie powstają automatycznie dla
-każdego zgłoszenia i nie zużywają zasobów Azure przez boty.
+1. Zforkuj repozytorium i utwórz branch w swoim forku.
+2. Wyślij pull request **do brancha `staging`**. Pull requesty do `main`
+   są zarezerwowane dla maintainera.
+3. Pull request z brancha w tym repozytorium uruchamia GitHub Actions
+   i tworzy podgląd strony dla tego PR-a. Po zamknięciu PR-a workflow
+   usuwa środowisko podglądowe.
+4. Pull request z forka **nie uruchamia pipeline'u** — forki nie mają
+   dostępu do sekretów repozytorium. Aby zobaczyć zmiany z forka na żywo,
+   maintainer przenosi je na branch w tym repozytorium. Dzięki temu
+   podglądy nie powstają automatycznie dla każdego zgłoszenia i nie
+   zużywają zasobów Azure przez boty.
+5. Maintainer scala `staging` do `main` ręcznie, partiami, gdy uzbiera
+   gotowe zmiany. Dopiero ten merge uruchamia wdrożenie produkcyjne.
 
 Pull request wysyła mail do mnie więc zauważę :-)
 
