@@ -77,7 +77,8 @@ właśnie tam).
 Zmiany zbieramy na branchu `staging`, a `main` służy wyłącznie do
 publikacji. Oba branche są chronione — zmiany wchodzą tylko przez pull
 requesty, a `main` może scalać wyłącznie maintainer. Force push do `main`
-również może wykonać tylko maintainer.
+może wykonać tylko właściciel repozytorium; inni, w tym administratorzy,
+są zablokowani.
 
 1. Zforkuj repozytorium i utwórz branch w swoim forku.
 2. Wyślij pull request **do brancha `staging`**. Pull requesty do `main`
