@@ -18,8 +18,8 @@ const CATEGORIES = [
 ];
 
 const FIELDS = [
-  ['Nazwisko', 'Nazwisko', 16],
-  ['comb_2', 'Imię', 9],
+  ['Nazwisko', 'Nazwisko', 27],
+  ['comb_2', 'Imię', 20],
   ['KLUB', 'Klub', 50],
   ['Siedziba', 'Siedziba klubu', 50],
   ['urodzenia', 'Rok urodzenia', 4],
